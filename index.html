@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XIDN CHATS - Aliansi Bintang Kegelapan</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            overflow: hidden;
+            cursor: none;
+        }
+
+        #abyssCanvas {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+        }
+
+        .core-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 65vmax;
+            height: 65vmax;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.35) 0%, rgba(130, 0, 0, 0.15) 35%, transparent 70%);
+            z-index: 2;
+            pointer-events: none;
+            animation: pulseCore 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseCore {
+            0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; }
+        }
+
+        .crt-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 5;
+            pointer-events: none;
+            background: 
+                linear-gradient(rgba(18, 0, 0, 0) 50%, rgba(0, 0, 0, 0.45) 50%),
+                radial-gradient(circle, transparent 40%, #000000 95%);
+            background-size: 100% 4px, 100% 100%;
+        }
+
+        .stage {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            animation: microShake 0.15s infinite;
+            padding: 0 20px;
+        }
+
+        @keyframes microShake {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(-1.5px, 1px); }
+            50% { transform: translate(1.5px, -1px); }
+            75% { transform: translate(-1px, -1.5px); }
+            100% { transform: translate(1px, 1.5px); }
+        }
+
+        /* Logo Bintang Kegelapan */
+        .star-emblem {
+            width: 135px;
+            height: 135px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            animation: starSpin 8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+            filter: drop-shadow(0 0 18px #ff0000) drop-shadow(0 0 35px #990000);
+        }
+
+        .star-emblem svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .star-outer {
+            fill: rgba(15, 0, 0, 0.85);
+            stroke: #ff1a1a;
+            stroke-width: 2.5;
+            transform-origin: center;
+        }
+
+        .star-inner {
+            fill: none;
+            stroke: #ff4d4d;
+            stroke-width: 1.5;
+            transform-origin: center;
+            animation: counterSpin 4s linear infinite;
+        }
+
+        .star-core {
+            fill: #ff0000;
+            transform-origin: center;
+            animation: corePulse 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes starSpin {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            18% { transform: scale(1) rotate(0deg); opacity: 1; }
+            82% { transform: scale(1.12) rotate(144deg); opacity: 1; }
+            100% { transform: scale(6.5) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes counterSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+
+        @keyframes corePulse {
+            0% { transform: scale(0.8); opacity: 0.7; }
+            100% { transform: scale(1.3); opacity: 1; }
+        }
+
+        .title-wrapper {
+            position: relative;
+            overflow: hidden;
+            padding: 8px 25px;
+        }
+
+        /* Judul Utama: XIDN CHATS */
+        .horror-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(2.2rem, 6.5vw, 4.8rem);
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 
+                0 0 12px #ff0000,
+                0 0 30px #ff0000,
+                0 0 60px #990000;
+            animation: slamIn 8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .horror-title::before,
+        .horror-title::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+
+        .horror-title::before {
+            left: 3px;
+            text-shadow: -3px 0 #ff0000;
+            clip-path: inset(20% 0 45% 0);
+            animation: glitchClip1 0.4s infinite linear alternate-reverse;
+        }
+
+        .horror-title::after {
+            left: -3px;
+            text-shadow: 3px 0 #550000;
+            clip-path: inset(60% 0 10% 0);
+            animation: glitchClip2 0.35s infinite linear alternate-reverse;
+        }
+
+        @keyframes slamIn {
+            0% {
+                opacity: 0;
+                transform: scale(2.8);
+                filter: blur(20px);
+            }
+            16% {
+                opacity: 1;
+                transform: scale(1);
+                filter: blur(0px);
+            }
+            84% {
+                opacity: 1;
+                transform: scale(1.06);
+                filter: blur(0px);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.2);
+                filter: blur(15px);
+            }
+        }
+
+        @keyframes glitchClip1 {
+            0% { clip-path: inset(10% 0 70% 0); transform: translate(-4px, 0); }
+            50% { clip-path: inset(40% 0 30% 0); transform: translate(4px, 0); }
+            100% { clip-path: inset(75% 0 5% 0); transform: translate(-2px, 0); }
+        }
+
+        @keyframes glitchClip2 {
+            0% { clip-path: inset(65% 0 15% 0); transform: translate(4px, 0); }
+            50% { clip-path: inset(15% 0 60% 0); transform: translate(-4px, 0); }
+            100% { clip-path: inset(45% 0 35% 0); transform: translate(2px, 0); }
+        }
+
+        /* Garis Pemisah Merah */
+        .divider-line {
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff1a1a, transparent);
+            box-shadow: 0 0 12px #ff0000;
+            margin: 14px auto;
+            animation: lineExpand 8s ease-in-out forwards;
+        }
+
+        @keyframes lineExpand {
+            0%, 14% { width: 0; opacity: 0; }
+            26%, 82% { width: min(380px, 75vw); opacity: 1; }
+            100% { width: 0; opacity: 0; }
+        }
+
+        /* Sub-judul: ALIANSI BINTANG KEGELAPAN */
+        .sub-alliance {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(0.8rem, 2.2vw, 1.15rem);
+            font-weight: 900;
+            color: #ff2424;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            text-shadow: 0 0 14px #ff0000, 0 0 28px #800000;
+            animation: subFade 8s ease-in-out forwards;
+        }
+
+        @keyframes subFade {
+            0%, 15% { opacity: 0; letter-spacing: 0.65em; transform: translateY(10px); }
+            28%, 82% { opacity: 1; letter-spacing: 0.35em; transform: translateY(0); }
+            100% { opacity: 0; letter-spacing: 0.15em; transform: translateY(-8px); }
+        }
+
+        .transition-flash {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            pointer-events: none;
+            opacity: 0;
+            animation: warpOut 8s linear forwards;
+        }
+
+        @keyframes warpOut {
+            0%, 86% { opacity: 0; background: transparent; }
+            90% { opacity: 0.85; background: #ff0000; }
+            94% { opacity: 0.3; background: #300000; }
+            97%, 100% { opacity: 1; background: #000000; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="abyssCanvas"></canvas>
+    <div class="core-glow"></div>
+
+    <div class="stage">
+        <!-- Emblem Bintang Kegelapan -->
+        <div class="star-emblem">
+            <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255, 20, 20, 0.4)" stroke-width="1" stroke-dasharray="4 4" />
+                <polygon class="star-outer" points="50,3 62,36 97,36 69,57 79,92 50,71 21,92 31,57 3,36 38,36" />
+                <polygon class="star-inner" points="50,18 58,41 82,41 63,55 70,78 50,64 30,78 37,55 18,41 42,41" />
+                <circle class="star-core" cx="50" cy="50" r="5" />
+            </svg>
+        </div>
+
+        <div class="title-wrapper">
+            <div class="horror-title" data-text="XIDN CHATS">XIDN CHATS</div>
+        </div>
+        <div class="divider-line"></div>
+        <div class="sub-alliance">ALIANSI BINTANG KEGELAPAN</div>
+    </div>
+
+    <div class="crt-overlay"></div>
+    <div class="transition-flash"></div>
+
+    <script>
+        // Kunci interaksi agar animasi tidak bisa di-skip
+        const block = (e) => { e.preventDefault(); e.stopPropagation(); return false; };
+        ['click', 'dblclick', 'contextmenu', 'keydown', 'touchstart', 'wheel'].forEach(ev => {
+            window.addEventListener(ev, block, { passive: false });
+        });
+
+        const canvas = document.getElementById('abyssCanvas');
+        const ctx = canvas.getContext('2d');
+        let w, h, cx, cy;
+
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+            cx = w / 2;
+            cy = h / 2;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const sparks = Array.from({ length: 140 }, () => ({
+            x: (Math.random() - 0.5) * w * 2,
+            y: (Math.random() - 0.5) * h * 2,
+            z: Math.random() * 1000
+        }));
+
+        const rings = Array.from({ length: 14 }, (_, i) => ({
+            z: i * 80,
+            rot: i * 0.25
+        }));
+
+        let startTime = performance.now();
+
+        function drawStar(x, y, outerRadius, points, rotation, alpha) {
+            const innerRadius = outerRadius * 0.38;
+            ctx.beginPath();
+            for (let i = 0; i <= points * 2; i++) {
+                const r = i % 2 === 0 ? outerRadius : innerRadius;
+                const angle = (i * Math.PI / points) + rotation - Math.PI / 2;
+                const px = x + r * Math.cos(angle);
+                const py = y + r * Math.sin(angle);
+                if (i === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.strokeStyle = `rgba(220, 10, 10, ${alpha})`;
+            ctx.lineWidth = 2;
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = '#ff0000';
+            ctx.stroke();
+        }
+
+        function render(now) {
+            const elapsed = (now - startTime) / 1000;
+            const speedMultiplier = 1 + Math.pow(elapsed / 5.5, 2.5);
+
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+            ctx.fillRect(0, 0, w, h);
+
+            rings.forEach(r => {
+                r.z -= 7 * speedMultiplier;
+                r.rot += 0.012 * speedMultiplier;
+                if (r.z <= 1) r.z = 1120;
+
+                const scale = 350 / r.z;
+                const radius = 240 * scale;
+                const alpha = Math.min(0.85, (1120 - r.z) / 1120);
+
+                if (radius < Math.max(w, h) * 1.6) {
+                    drawStar(cx, cy, radius, 5, r.rot, alpha * 0.65);
+                }
+            });
+
+            sparks.forEach(s => {
+                const prevZ = s.z;
+                s.z -= 18 * speedMultiplier;
+                if (s.z <= 1) {
+                    s.x = (Math.random() - 0.5) * w * 2;
+                    s.y = (Math.random() - 0.5) * h * 2;
+                    s.z = 1000;
+                    return;
+                }
+
+                const sx = cx + (s.x / s.z) * 400;
+                const sy = cy + (s.y / s.z) * 400;
+                const px = cx + (s.x / prevZ) * 400;
+                const py = cy + (s.y / prevZ) * 400;
+
+                const alpha = 1 - s.z / 1000;
+                ctx.beginPath();
+                ctx.moveTo(px, py);
+                ctx.lineTo(sx, sy);
+                ctx.strokeStyle = `rgba(255, ${Math.floor(40 * alpha)}, ${Math.floor(40 * alpha)}, ${alpha})`;
+                ctx.lineWidth = Math.max(1, (1 - s.z / 1000) * 3.5);
+                ctx.stroke();
+            });
+
+            requestAnimationFrame(render);
+        }
+
+        requestAnimationFrame(render);
+
+        // Redirect otomatis langsung ke xidn.html setelah 8 detik
+        setTimeout(() => {
+            window.location.replace('xidn.html');
+        }, 8000);
+    </script>
+</body>
+</html>
